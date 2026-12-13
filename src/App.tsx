@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { Bell, ChevronRight, Copy, ExternalLink, Flame, Home, Image as ImageIcon, Play, Plus, RefreshCw, Shield, Swords, Trophy, Users, X } from 'lucide-react';
+import { Bell, ChevronRight, Copy, ExternalLink, Flame, Home, Play, Plus, RefreshCw, Shield, Swords, Trophy, Users, X } from 'lucide-react';
 import { api } from './api';
 import type { Clip, Creator, Match, Notification, Player, PlayerStat, Settings, Stage, Tournament } from './types';
 import ogEliteLogo from '../assets/og-elite-icon.png';
@@ -60,16 +60,7 @@ const tournamentCategory = (tournament: Tournament, allMatches: Match[], allTour
   return linked.filter(match => normalizeCategory(match.category) === 'scrim').length > linked.length / 2 ? 'scrim' : 'official';
 };
 
-const backgroundOptions = [
-  { id: 'default', name: 'Original', src: '' },
-  { id: 'one', name: 'Background 1', src: new URL('../assets/background/9df826020ed4c832e0db0a28bf9e0a8d.jpg', import.meta.url).href },
-  { id: 'two', name: 'Background 2', src: new URL('../assets/background/d4ed50b73caed239ffec2db3fd06178d.jpg', import.meta.url).href },
-  { id: 'three', name: 'Background 3', src: new URL('../assets/background/f54846636d8d1268f37cd3fedacc58a2.jpg', import.meta.url).href },
-  { id: 'four', name: 'New Background 1', src: new URL('../assets/background/42f777c7a33d9ec82b4003df1dfd230a.jpg', import.meta.url).href },
-  { id: 'five', name: 'New Background 2', src: new URL('../assets/background/aeb7fe18099f8fa6f265d85e5950b159.jpg', import.meta.url).href },
-  { id: 'six', name: 'New Background 3', src: new URL('../assets/background/b176bab8a147d5baaf8c87f21f50f22d.jpg', import.meta.url).href },
-  { id: 'seven', name: 'New Background 4', src: new URL('../assets/background/cae50f94a08cb45feeaa7e35e24365b6.jpg', import.meta.url).href }
-];
+const mainAppBackground = new URL('../assets/background/cae50f94a08cb45feeaa7e35e24365b6.jpg', import.meta.url).href;
 
 const relativeTime = (timestamp?: number) => {
   if (!timestamp) return '—';
@@ -117,8 +108,6 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [appUpdate, setAppUpdate] = useState<AppUpdate | null>(null);
-  const [backgroundPickerOpen, setBackgroundPickerOpen] = useState(false);
-  const [selectedBackground, setSelectedBackground] = useState(() => localStorage.getItem('og-test-background') || 'default');
 
   function goTab(nextTab: Tab, position: number) {
     setTab(nextTab);
@@ -193,14 +182,12 @@ export function App() {
   }, [tab]);
 
   useEffect(() => {
-    const selected = backgroundOptions.find(option => option.id === selectedBackground) || backgroundOptions[0];
-    document.body.dataset.appBackground = selected.id;
-    document.body.style.backgroundImage = selected.src ? 'url(' + selected.src + ')' : '';
+    document.body.dataset.appBackground = 'seven';
+    document.body.style.backgroundImage = 'url(' + mainAppBackground + ')';
     document.body.style.backgroundSize = 'cover';
     document.body.style.backgroundPosition = 'center';
     document.body.style.backgroundAttachment = 'fixed';
-    localStorage.setItem('og-test-background', selected.id);
-  }, [selectedBackground]);
+  }, []);
 
   useEffect(() => {
     void load();
@@ -290,7 +277,7 @@ export function App() {
   const totalPoints = visibleMatches.reduce((sum,m) => sum + (Number(m.totalPoints)||0),0);
 
   return <div className="app-shell">
-    <header className="topbar"><div className="brand"><div className="brand-mark"><img src={ogEliteLogo} alt="OG ELITE" /></div><div><strong>{settings?.teamName || 'OG ELITE'}</strong><span>{settings?.game || 'Free Fire MAX'}</span></div></div><div className="topbar-actions"><button className="icon-button background-picker-trigger" onClick={() => setBackgroundPickerOpen(true)} aria-label="Choose background"><ImageIcon size={19}/></button><button className="icon-button" onClick={() => void load()} aria-label="Refresh data"><RefreshCw size={18}/></button><button className="icon-button" onClick={() => setTab('alerts')} aria-label="Notifications"><Bell size={20}/>{unreadNotificationCount > 0 && <i/>}</button></div></header>
+    <header className="topbar"><div className="brand"><div className="brand-mark"><img src={ogEliteLogo} alt="OG ELITE" /></div><div><strong>{settings?.teamName || 'OG ELITE'}</strong><span>{settings?.game || 'Free Fire MAX'}</span></div></div><div className="topbar-actions"><button className="icon-button" onClick={() => void load()} aria-label="Refresh data"><RefreshCw size={18}/></button><button className="icon-button" onClick={() => setTab('alerts')} aria-label="Notifications"><Bell size={20}/>{unreadNotificationCount > 0 && <i/>}</button></div></header>
     <main>
       {tab === 'home' && <>
         <section className="mobile-overview-hero tournament-glass-card">
@@ -398,18 +385,6 @@ export function App() {
         <NavButton active={tab === 'crew'} label="Crew" icon={<Users size={20}/>} onClick={() => goTab('crew', 4)}/>
       </div>
     </nav>
-    {backgroundPickerOpen && <div className="background-picker-backdrop" onClick={() => setBackgroundPickerOpen(false)}>
-      <section className="background-picker" role="dialog" aria-modal="true" aria-labelledby="background-picker-title" onClick={event => event.stopPropagation()}>
-        <div className="background-picker-head"><div><span>TEST BUILD</span><h2 id="background-picker-title">Choose a background</h2></div><button onClick={() => setBackgroundPickerOpen(false)} aria-label="Close background picker"><X size={19}/></button></div>
-        <div className="background-picker-options">
-          {backgroundOptions.map(option => <button key={option.id} className={selectedBackground === option.id ? "background-choice active" : "background-choice"} onClick={() => setSelectedBackground(option.id)}>
-            <span className="background-choice-preview" style={option.src ? { backgroundImage: 'url(' + option.src + ')' } : undefined}>{!option.src && <ImageIcon size={22}/>}</span>
-            <span>{option.name}</span>{selectedBackground === option.id && <b>✓</b>}
-          </button>)}
-        </div>
-        <p>Changes apply instantly and stay selected on this test install.</p>
-      </section>
-    </div>}
     {appUpdate && <div className="app-update-backdrop"><section className="app-update-card" role="dialog" aria-modal="true" aria-labelledby="app-update-title"><div className="app-update-icon"><RefreshCw size={20}/></div><span>OG ELITE STATS • UPDATE</span><h2 id="app-update-title">New update available</h2><p>Version {appUpdate.version} is ready. Update the app to get the latest fixes and features.</p>{appUpdate.notes && <div className="app-update-notes">{appUpdate.notes.slice(0, 280)}</div>}<div className="app-update-actions"><button className="app-update-later" onClick={() => setAppUpdate(null)}>LATER</button><button className="app-update-now" onClick={() => window.open(appUpdate.url, '_system')}>UPDATE NOW ↗</button></div></section></div>}
     {selectedMatch&&<MatchDetails match={selectedMatch} players={players} onClose={()=>{setSelectedMatch(null);setCopied(false)}} copied={copied} onCopy={async()=>{await navigator.clipboard?.writeText(matchCopyText(selectedMatch,players,tournaments,matches,selectedStage));setCopied(true);setTimeout(()=>setCopied(false),1600)}}/>}
   </div>;
