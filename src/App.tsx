@@ -66,7 +66,9 @@ const backgroundOptions = [
   { id: 'two', name: 'Background 2', src: new URL('../assets/background/d4ed50b73caed239ffec2db3fd06178d.jpg', import.meta.url).href },
   { id: 'three', name: 'Background 3', src: new URL('../assets/background/f54846636d8d1268f37cd3fedacc58a2.jpg', import.meta.url).href },
   { id: 'four', name: 'New Background 1', src: new URL('../assets/background/42f777c7a33d9ec82b4003df1dfd230a.jpg', import.meta.url).href },
-  { id: 'five', name: 'New Background 2', src: new URL('../assets/background/aeb7fe18099f8fa6f265d85e5950b159.jpg', import.meta.url).href }
+  { id: 'five', name: 'New Background 2', src: new URL('../assets/background/aeb7fe18099f8fa6f265d85e5950b159.jpg', import.meta.url).href },
+  { id: 'six', name: 'New Background 3', src: new URL('../assets/background/b176bab8a147d5baaf8c87f21f50f22d.jpg', import.meta.url).href },
+  { id: 'seven', name: 'New Background 4', src: new URL('../assets/background/cae50f94a08cb45feeaa7e35e24365b6.jpg', import.meta.url).href }
 ];
 
 const relativeTime = (timestamp?: number) => {
