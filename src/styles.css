@@ -2,7 +2,7 @@
 
 @font-face{font-family:"Dreams Space";src:url("/fonts/dreams.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 :root{font-family:Inter,sans-serif;color:#eef2ee;background:#050706;font-synthesis:none;text-rendering:optimizeLegibility}
-*{box-sizing:border-box}html,body{margin:0;min-width:320px;min-height:100%;background:#050706;color:#eef2ee}#root{min-width:320px;min-height:100%;background:#050706;color:#eef2ee;padding-top:env(safe-area-inset-top,0px)}body{overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 88%)}body:after{content:"";position:fixed;z-index:-1;width:90vw;height:90vw;left:50%;top:-45vw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.09),transparent 65%);filter:blur(12px)}
+*{box-sizing:border-box}html,body{margin:0;min-width:320px;min-height:100%;background:#050706;color:#eef2ee}#root{min-width:320px;min-height:100%;background:transparent;color:#eef2ee;padding-top:env(safe-area-inset-top,0px)}body{overflow-x:hidden;background-repeat:no-repeat;background-attachment:fixed;background-size:cover;background-position:center}body:before{content:""!important;display:block!important;position:fixed;inset:0;z-index:0;background:rgba(0,0,0,.15);pointer-events:none}body:after{content:none!important;display:none!important}#root{position:relative;z-index:1}
 button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}button:focus{outline:none}button:focus-visible{outline:none}a{-webkit-tap-highlight-color:transparent}input,textarea,select{-webkit-tap-highlight-color:transparent}*{-webkit-tap-highlight-color:transparent}
 .app-shell{width:min(1440px,100%);margin:auto;padding:0 28px 92px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:20;background:rgba(5,7,6,.78);backdrop-filter:blur(22px)}.brand{display:flex;align-items:center;gap:12px;min-width:240px}.brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff6a00,#ffffff);color:#080808;font-family:Orbitron;font-weight:800;box-shadow:0 0 28px rgba(255,106,0,.14);overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:cover}.brand strong{display:block;font-family:Syncopate;font-size:11px;letter-spacing:.14em}.brand span{display:block;margin-top:5px;color:#69726c;font-size:7px;font-weight:800;letter-spacing:.25em}.icon-button,.refresh{border:0;display:grid;place-items:center;position:relative}.icon-button{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.025);color:#77817a;border:1px solid rgba(255,255,255,.06)}.icon-button i{position:absolute;right:7px;top:6px;width:6px;height:6px;border-radius:50%;background:#ff6a00;box-shadow:0 0 12px #ff6a00}
 main{padding:0}.hero-card{display:grid;grid-template-columns:1fr 220px;gap:35px;padding:68px 0 50px;border-bottom:1px solid rgba(255,255,255,.06);background:none;border-radius:0;box-shadow:none}.eyebrow{display:flex;align-items:center;gap:7px;color:#77817a;font-size:8px;font-weight:800;letter-spacing:.27em}.hero-card h1{font-family:Orbitron;font-size:clamp(38px,6vw,70px);line-height:.98;letter-spacing:-.06em;margin:17px 0 18px}.hero-card p,.page-heading p{max-width:560px;color:#7d8780;font-size:13px;line-height:1.8}.primary-button{margin-top:12px;border-radius:8px;padding:11px 15px;background:linear-gradient(90deg,#ff6a00,#61f6b5);color:#080808;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(255,106,0,.08)}
@@ -21,7 +21,7 @@ main{padding:0}.hero-card{display:grid;grid-template-columns:1fr 220px;gap:35px;
 
 /* OG ELITE visual system */
 :root{--og-orange:#ff6a00;--og-orange-soft:#ff9b5c;--og-white:#f5f5f5;--og-black:#050505;--og-panel:#0d0d0e}
-body:after{background:radial-gradient(circle,rgba(255,106,0,.12),transparent 65%)}
+
 .hero-card:after{border-color:rgba(255,106,0,.18);background:radial-gradient(circle,rgba(255,106,0,.12),transparent 60%);box-shadow:inset 0 0 45px rgba(255,106,0,.03)}
 .stats-grid>div,.campaign-card,.player-card{background:linear-gradient(145deg,#111111,#090909);border-color:rgba(255,255,255,.08)}
 .stage.active,.nav-item.active,.refresh{background:linear-gradient(135deg,#ff6a00,#ff8a33);color:#080808;border-color:#ff6a00;box-shadow:0 6px 24px rgba(255,106,0,.16)}
@@ -218,3 +218,830 @@ button:focus-visible{outline-color:#ff6a00}
 /* Keep the fixed navigation clear of the native AdMob banner on Home. */
 /* Lift the nav only while the native Home banner is actually visible. */
 .app-shell.home-banner-visible .bottom-nav{bottom:82px}
+
+
+/* Selective Claude performance graph components — original app layout retained */
+
+
+/* Selective performance graphs — scoped to the graph components only */
+.graphs{margin:24px 0;display:grid;gap:12px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.section-head h2{font:700 17px Orbitron,sans-serif;letter-spacing:.01em}
+.section-head p{margin-top:6px;font-size:10px;line-height:1.6;color:#8d978f;max-width:34ch}
+.section-head>.pill{flex:0 0 auto}
+.graph-card{padding:16px 14px 10px;border-radius:13px;background:linear-gradient(145deg,#111411,#090b0a);border:1px solid rgba(255,255,255,.08);min-width:0}
+.graph-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.graph-title span{font-size:9px;font-weight:700;color:#9aa49c}
+.graph-title h3{margin-top:4px;font:700 15px Orbitron,sans-serif;text-transform:uppercase}
+.graph-total{text-align:right;flex:0 0 auto}
+.graph-total strong{display:block;font:700 25px/.95 Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+.graph-total small{font-size:8px;color:#879188;font-weight:600}
+.select-field{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 11px;height:40px;border-radius:9px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.09)}
+.select-field span{font-size:9px;color:#9aa49c;font-weight:700}
+.select-field select{flex:1;min-width:0;height:100%;background:transparent;border:0;color:#f2f4f2;font-weight:700;font-size:11px;appearance:none;-webkit-appearance:none}
+.select-field select option{background:#111411;color:#f2f4f2}
+.select-field:focus-within{border-color:#FF5A1F}
+.chart{margin-top:5px;touch-action:pan-y}
+.chart-readout{display:flex;align-items:baseline;gap:8px;padding-top:8px}
+.chart-readout strong{font:700 25px/1 Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+.chart-readout span{font-size:9px;color:#879188;font-weight:600}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.grid-line{stroke:rgba(255,255,255,.13);stroke-dasharray:2 5}
+.axis-text{fill:#78837b;font:600 10px Inter,sans-serif}
+.axis-text.x.on{fill:#f4f5f4}
+.area-top{stop-color:#FF5A1F;stop-opacity:.2}
+.area-bottom{stop-color:#FF5A1F;stop-opacity:0}
+.chart-area{animation:ogGraphAreaIn .6s ease both}
+.chart-line{fill:none;stroke:#FF5A1F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:ogGraphDraw .8s ease both}
+@keyframes ogGraphDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ogGraphAreaIn{from{opacity:0}to{opacity:1}}
+.guide{stroke:rgba(255,255,255,.35);stroke-dasharray:3 4}
+.dot{fill:#1E2226;stroke:#DDE5EC;stroke-width:1.8}
+.dot-active{fill:#1E2226;stroke:#FF5A1F;stroke-width:3;transition:cx .2s,cy .2s}
+.dot-active-halo{fill:rgba(255,90,31,.16);transition:cx .2s,cy .2s}
+@media(max-width:380px){.graph-card{padding:13px 10px 8px}.section-head h2{font-size:15px}.graph-title h3{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.chart-area,.chart-line{animation:none}}
+
+
+/* Test-branch background selector: preserves the original layout and theme. */
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.background-picker-trigger{color:#aab3ad}
+body[data-app-background]:not([data-app-background="default"]){background-color:#050706;background-repeat:no-repeat}
+body[data-app-background]:not([data-app-background="default"])::before,
+body[data-app-background]:not([data-app-background="default"])::after{display:none}
+#root{background:transparent}
+.background-picker-backdrop{position:fixed;inset:0;z-index:240;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.background-picker{width:min(520px,100%);padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:linear-gradient(145deg,#191b1c,#090a0b);box-shadow:0 24px 90px rgba(0,0,0,.7)}
+.background-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.background-picker-head span{font:800 7px Orbitron;letter-spacing:.16em;color:#ff9b5c}
+.background-picker-head h2{font:800 18px Orbitron;margin:6px 0 0;color:#f4f5f4}
+.background-picker-head>button{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#252729;color:#dce2e5}
+.background-picker-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:min(58vh,480px);overflow-y:auto}
+.background-choice{position:relative;display:grid;gap:8px;padding:8px;text-align:left;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#111416;color:#dce2e5;font:700 9px Inter}
+.background-choice.active{border-color:#ff6a1f;box-shadow:0 0 0 1px rgba(255,106,31,.22)}
+.background-choice-preview{height:86px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(145deg,#252a2d,#111416);background-size:cover;background-position:center;color:#737d82}
+.background-choice>b{position:absolute;right:13px;top:13px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#ff6a1f;color:#111;font-size:11px}
+.background-picker>p{margin:13px 0 0;color:#7d878d;font:500 8px Inter;line-height:1.5}
+@media(min-width:700px){.background-picker-backdrop{align-items:center}.background-picker-options{grid-template-columns:repeat(3,minmax(0,1fr))}.background-choice-preview{height:110px}}
+
+
+/* Claude-inspired liquid glass navigation, adapted to the OG ELITE test build. */
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),440px);height:72px}
+.app-shell.home-banner-visible .bottom-nav{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.nav-tabs{position:relative;isolation:isolate;height:100%;padding:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;border-radius:36px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:linear-gradient(180deg,rgba(221,229,236,.2) 0%,rgba(221,229,236,.07) 55%,rgba(221,229,236,.12) 100%);backdrop-filter:blur(26px) saturate(190%) brightness(1.05);-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.05);border:1px solid rgba(221,229,236,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.28),inset 0 0 22px rgba(221,229,236,.05),0 18px 44px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}
+.nav-tabs:before{content:"";position:absolute;z-index:-1;left:22px;right:22px;top:1px;height:42%;border-radius:0 0 40px 40px/0 0 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);opacity:.7;pointer-events:none}
+.nav-tabs:active{cursor:grabbing}
+.nav-liquid-indicator{position:absolute;z-index:0;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);border-radius:30px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(221,229,236,.1) 55%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.25);transform:translateX(var(--active-shift,0%)) scaleX(var(--nav-stretch,1));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .2s}
+.nav-tabs.dragging .nav-liquid-indicator{transition:transform .1s linear;filter:brightness(1.18)}
+.nav-tabs .nav-item{position:relative;z-index:1;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:30px;background:transparent!important;border:0!important;color:rgba(221,229,236,.8);font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;box-shadow:none!important}
+.nav-tabs .nav-item svg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav-tabs .nav-item.active{color:#FF5A1F}
+.nav-tabs .nav-item.active svg{transform:translateY(-1px) scale(1.1)}
+.nav-tabs>.nav-item:nth-of-type(1){grid-column:1}
+.nav-tabs>.nav-item:nth-of-type(2){grid-column:2}
+.nav-tabs>.nav-item:nth-of-type(3){grid-column:4}
+.nav-tabs>.nav-item:nth-of-type(4){grid-column:5}
+.nav-center-slot{position:relative;z-index:2;grid-row:1;grid-column:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nav-create-button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#FF5A1F;color:#111;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(255,90,31,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-create-button:active{transform:scale(.9)}
+.nav-create-button[aria-expanded=true]{transform:rotate(45deg)}
+.nav-create-label{font-size:11px;font-weight:700;color:rgba(221,229,236,.8)}
+.clips-active .nav-create-label{color:#FF5A1F}
+.nav-clip-menu{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);width:232px;padding:6px;border-radius:22px;background:linear-gradient(180deg,rgba(60,68,76,.9),rgba(37,42,47,.92));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(221,229,236,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px rgba(0,0,0,.5);animation:ogGlassMenuIn .3s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
+@keyframes ogGlassMenuIn{from{opacity:0;transform:translate(-50%,10px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.nav-clip-menu button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;text-align:left;color:#DDE5EC;background:transparent;border:0}
+.nav-clip-menu button svg{color:#FF5A1F;flex:0 0 auto}
+.nav-clip-menu button:active{background:rgba(221,229,236,.12)}
+.nav-clip-menu b{display:block;font-size:14px;font-weight:800}
+.nav-clip-menu small{display:block;font-size:12px;color:rgba(221,229,236,.65)}
+@media(max-width:380px){.bottom-nav{width:calc(100% - 20px);height:68px}.nav-tabs .nav-item{font-size:10px}.nav-create-button{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){.nav-liquid-indicator,.nav-create-button,.nav-tabs .nav-item svg{transition:none!important;animation:none!important}}
+
+/* Shared translucent material for existing OG ELITE cards; layout and content remain unchanged. */
+.mobile-overview-hero,.mobile-overview-stats>article,.mobile-overview-panel,.graph-card,
+.mobile-public-player,.mobile-full-clip,.mobile-creator-card,
+.match-card,.notification,.mobile-creator-image,.mobile-clip-card,
+.stage-picker,.background-picker,.clip-submit-modal form{
+  background-color:rgba(30,34,38,.58)!important;
+  background-image:linear-gradient(145deg,rgba(221,229,236,.105),rgba(30,34,38,.34))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+  border-color:rgba(221,229,236,.2)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.22);
+}
+.mobile-overview-stats>article,.graph-card,.mobile-public-player,.mobile-full-clip,
+.mobile-creator-card,.mobile-overview-panel,.notification,.match-card{border-radius:16px}
+.mobile-overview-hero{border:1px solid rgba(221,229,236,.22)!important}
+.mobile-overview-stats>article,.graph-card,.mobile-public-player,.mobile-full-clip,
+.mobile-creator-card,.mobile-overview-panel,.notification,.match-card{overflow:hidden}
+
+
+/* Final polish: restore the branded tournament rectangle and correct glass spacing. */
+.topbar{
+  height:68px;
+  padding:0 2px;
+  gap:12px;
+  background:rgba(10,13,15,.42);
+  border-bottom:1px solid rgba(221,229,236,.1);
+  backdrop-filter:blur(24px) saturate(155%);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+}
+.topbar .brand{flex:1 1 auto;min-width:0;gap:10px}
+.topbar .brand-mark{flex:0 0 38px;width:38px;height:38px;border-radius:11px}
+.topbar .brand>div:last-child{min-width:0}
+.topbar .brand strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .brand span{font-size:6px;letter-spacing:.16em}
+.topbar-actions{flex:0 0 auto;gap:7px;margin-left:auto}
+.topbar-actions .icon-button{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:rgba(221,229,236,.075);border:1px solid rgba(221,229,236,.16);color:#DDE5EC}
+.topbar-actions .icon-button:active{background:rgba(255,90,31,.18);border-color:rgba(255,90,31,.42)}
+.topbar-actions .icon-button i{background:#FF5A1F;right:7px;top:6px}
+
+/* Tournament title card: the old rounded rectangle, now in the translucent material. */
+.mobile-overview-hero.tournament-glass-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:176px;
+  margin:18px 0 16px;
+  padding:24px 20px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  border:1px solid rgba(221,229,236,.25);
+  border-radius:26px;
+  background:
+    linear-gradient(115deg,rgba(30,34,38,.72),rgba(30,34,38,.42) 58%,rgba(30,34,38,.58));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.18),0 16px 34px rgba(0,0,0,.16);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.tournament-glass-card:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.72;
+  background:repeating-radial-gradient(circle at 88% 42%,transparent 0 14px,rgba(221,229,236,.1) 14px 15px);
+  mask-image:radial-gradient(ellipse at 88% 42%,#000 0%,transparent 62%);
+  -webkit-mask-image:radial-gradient(ellipse at 88% 42%,#000 0%,transparent 62%);
+  pointer-events:none;
+}
+.tournament-glass-logo{
+  position:absolute;
+  z-index:-1;
+  width:178px;
+  height:178px;
+  object-fit:contain;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%) rotate(-8deg);
+  opacity:.13;
+  filter:grayscale(1) brightness(1.8);
+  pointer-events:none;
+}
+.tournament-glass-art{
+  position:absolute;
+  z-index:-1;
+  width:220px;
+  height:220px;
+  right:-76px;
+  top:-82px;
+  border:1px solid rgba(221,229,236,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 16px rgba(221,229,236,.025),0 0 0 34px rgba(221,229,236,.02),inset 0 0 45px rgba(221,229,236,.035);
+  pointer-events:none;
+}
+.tournament-glass-copy{position:relative;z-index:1;max-width:min(78%,520px)}
+.tournament-glass-kicker{display:block;color:rgba(221,229,236,.64)!important;font:800 8px Inter!important;letter-spacing:.18em!important}
+.tournament-glass-card h1{
+  margin:13px 0 0;
+  color:#F3F6F8;
+  font:800 clamp(25px,6.8vw,42px)/1.05 Orbitron;
+  letter-spacing:-.045em;
+  overflow-wrap:anywhere;
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+.tournament-glass-card .mobile-overview-mode{
+  position:relative;
+  z-index:2;
+  margin:0;
+  padding:3px;
+  gap:4px;
+  width:max-content;
+  border:1px solid rgba(221,229,236,.18);
+  border-radius:999px;
+  background:rgba(12,16,19,.26);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.tournament-glass-card .mobile-overview-mode button{
+  padding:8px 12px;
+  border-radius:999px;
+  color:rgba(221,229,236,.75);
+  font:800 8px Inter;
+  letter-spacing:.08em;
+}
+.tournament-glass-card .mobile-overview-mode button.active{
+  background:#FF5A1F;
+  color:#151719;
+  box-shadow:0 4px 14px rgba(255,90,31,.2);
+}
+
+/* Remove the opaque outer tray; the glass capsule itself is the navigation. */
+.bottom-nav{
+  width:min(calc(100% - 36px),390px);
+  height:62px;
+  padding:0;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0;
+  overflow:visible;
+}
+.app-shell.home-banner-visible .bottom-nav{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.nav-tabs{
+  height:62px;
+  padding:5px;
+  border-radius:31px;
+  background:linear-gradient(180deg,rgba(221,229,236,.15),rgba(221,229,236,.045) 55%,rgba(221,229,236,.1));
+  border:1px solid rgba(221,229,236,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.16),0 10px 28px rgba(0,0,0,.24);
+}
+.nav-liquid-indicator{left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);border-radius:26px}
+.nav-tabs .nav-item{font-size:10px;gap:2px}
+.nav-tabs .nav-item svg{width:17px;height:17px}
+.nav-center-slot{gap:1px}
+.nav-create-button{width:36px;height:36px;box-shadow:0 5px 14px rgba(255,90,31,.2)}
+.nav-create-button svg{width:21px;height:21px}
+.nav-create-label{font-size:8px;line-height:1}
+
+/* The results heading and rows share one glass surface, without a second inset panel. */
+.mobile-overview-panel.mobile-overview-results{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(221,229,236,.085),rgba(221,229,236,.025) 58%,rgba(30,34,38,.22));
+  border-color:rgba(221,229,236,.16);
+  backdrop-filter:blur(22px) saturate(135%);
+  -webkit-backdrop-filter:blur(22px) saturate(135%);
+}
+.mobile-overview-results .mobile-overview-panel-head{
+  margin:-13px -13px 0;
+  padding:14px 13px 12px;
+  background:transparent!important;
+  border:0;
+  box-shadow:none;
+  align-items:center;
+}
+.mobile-overview-results .mobile-overview-panel-head:before,
+.mobile-overview-results .mobile-overview-panel-head:after{display:none!important}
+.mobile-overview-results .mobile-overview-panel-head h2{
+  margin:0;
+  color:#F0F3F5;
+  font:700 14px Inter;
+  letter-spacing:-.02em;
+}
+.mobile-overview-results .mobile-overview-panel-head button{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:6px 8px;
+  border:1px solid rgba(221,229,236,.15);
+  border-radius:999px;
+  color:rgba(221,229,236,.82);
+  background:rgba(221,229,236,.055);
+  font:700 8px Inter;
+  letter-spacing:0;
+}
+.mobile-overview-results .mobile-overview-match-list{
+  margin-top:0;
+  padding-top:2px;
+  background:transparent!important;
+}
+.mobile-overview-results .mobile-overview-match{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mobile-overview-results .mobile-overview-match:last-child{border-bottom:0}
+
+@media(max-width:620px){
+  .topbar{height:64px}
+  .topbar .brand-mark{width:34px;height:34px;flex-basis:34px}
+  .topbar .brand strong{font-size:9px;letter-spacing:.1em}
+  .topbar-actions{gap:6px}
+  .topbar-actions .icon-button{width:34px;height:34px;flex-basis:34px}
+  .mobile-overview-hero.tournament-glass-card{min-height:164px;padding:20px 16px 15px;border-radius:23px;margin-top:14px}
+  .tournament-glass-logo{width:148px;height:148px;right:4px}
+  .tournament-glass-copy{max-width:82%}
+  .tournament-glass-card h1{font-size:clamp(23px,7vw,34px)}
+  .nav-tabs{height:58px}
+  .bottom-nav{height:58px;width:min(calc(100% - 30px),370px)}
+  .nav-liquid-indicator{top:4px;bottom:4px}
+  .nav-create-button{width:34px;height:34px}
+  .mobile-overview-results .mobile-overview-panel-head{margin:-13px -13px 0;padding:12px 13px 10px}
+}
+
+/* Build trigger: final visual polish included. */
+
+
+/* Final layout corrections: fixed clear header and centered glass navigation. */
+.topbar{
+  position:fixed!important;
+  z-index:120!important;
+  top:0!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%);
+  width:min(100%,1440px);
+  box-sizing:border-box;
+  padding:0 28px!important;
+  background:transparent!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.app-shell main{padding-top:78px}
+@media(max-width:900px){.topbar{padding-left:18px!important;padding-right:18px!important}}
+@media(max-width:620px){.app-shell main{padding-top:72px}.topbar{height:64px!important}}
+.bottom-nav{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(calc(100vw - 32px),440px)!important;
+  max-width:440px!important;
+  height:62px!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.nav-tabs{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  border-radius:999px!important;
+  overflow:visible!important;
+  background:linear-gradient(180deg,rgba(221,229,236,.19),rgba(221,229,236,.075) 55%,rgba(221,229,236,.13))!important;
+  border:1px solid rgba(221,229,236,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 12px 32px rgba(0,0,0,.26)!important;
+}
+.nav-tabs:before{border-radius:999px!important;left:20px!important;right:20px!important}
+.app-shell.home-banner-visible .bottom-nav{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:620px){.bottom-nav{width:min(calc(100vw - 28px),410px)!important;height:58px!important}.nav-tabs{height:58px!important}}
+/* Remove the secondary black slab behind the match count and stat captions. */
+.mobile-overview-stats>article,
+.mobile-overview-stats>article *{
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.mobile-overview-stats>article{
+  background-color:rgba(30,34,38,.58)!important;
+  background-image:linear-gradient(145deg,rgba(221,229,236,.105),rgba(30,34,38,.34))!important;
+}
+.overview-match-no,.overview-match-info,.overview-match-stat,.overview-match-view{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mobile-overview-results .mobile-overview-match *{
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.history-tournament-select{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:14px 0 10px;
+  padding:10px 12px;
+  border:1px solid rgba(221,229,236,.18);
+  border-radius:16px;
+  background:rgba(30,34,38,.48);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+}
+.history-tournament-select select{
+  flex:1;
+  min-width:0;
+  height:38px;
+  padding:0 12px;
+  color:#F3F6F8;
+  border:1px solid rgba(221,229,236,.14);
+  border-radius:11px;
+  background:rgba(12,16,19,.32);
+  font:700 12px Inter;
+}
+.history-tournament-select select option{background:#1E2226;color:#F3F6F8}
+.history-tournament-select strong{flex:0 0 auto;color:rgba(221,229,236,.72);font:700 10px Inter;white-space:nowrap}
+.matches-mode-switch{margin-top:8px}
+.page-heading p:empty{display:none}
+.graphs .section-head p{display:none}
+
+
+/* Device-independent fixed header and consistent page-heading alignment. */
+.topbar{
+  position:fixed!important;
+  z-index:120!important;
+  top:env(safe-area-inset-top,0px)!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%);
+  width:min(100%,1440px);
+  height:64px!important;
+  box-sizing:border-box;
+  padding:0 18px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.app-shell main{padding-top:72px!important}
+.page-heading,.mobile-content-hero,.mobile-players-intro{
+  margin-top:0!important;
+  padding-top:20px!important;
+}
+@media(min-width:621px){
+  .page-heading,.mobile-content-hero,.mobile-players-intro{padding-top:24px!important}
+}
+@media(max-width:620px){
+  .topbar{height:60px!important;padding-left:14px!important;padding-right:14px!important}
+  .app-shell main{padding-top:68px!important}
+  .page-heading,.mobile-content-hero,.mobile-players-intro{padding-top:18px!important}
+}
+
+/* Selected wallpapers remain at their native brightness; no global tint layer. */
+html,body,#root{background-color:transparent!important}
+body{background-color:#050706!important}
+
+/* Submit clip as a true centered modal, not an inline form below the feed. */
+.clip-submit-modal{
+  position:fixed!important;
+  z-index:200!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100vh;
+  display:grid!important;
+  place-items:center!important;
+  overflow-y:auto!important;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))!important;
+  background:rgba(5,7,8,.42)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(125%)!important;
+  backdrop-filter:blur(14px) saturate(125%)!important;
+}
+.clip-submit-modal form{
+  width:min(480px,100%)!important;
+  max-height:calc(100dvh - 36px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  margin:auto!important;
+}
+
+
+/* History tournament selector: pill-shaped glass tiles, tap to open results. */
+.history-tournament-section{margin:14px 0 18px}
+.history-tournament-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.history-tournament-heading>span,.history-selected-title>div>span{font:800 9px Inter;letter-spacing:.16em;color:rgba(221,229,236,.66)}
+.history-tournament-heading small{font:600 10px Inter;color:rgba(221,229,236,.48)}
+.history-tournament-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.history-tournament-pill{position:relative;min-width:0;min-height:72px;padding:13px 30px 12px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;text-align:left;border:1px solid rgba(221,229,236,.18);border-radius:22px;background:linear-gradient(145deg,rgba(221,229,236,.13),rgba(30,34,38,.38));color:#F3F6F8;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:border-color .2s,background .2s,transform .2s}
+.history-tournament-pill:active{transform:scale(.98)}
+.history-tournament-pill.active{border-color:rgba(255,90,31,.72);background:linear-gradient(145deg,rgba(255,90,31,.19),rgba(30,34,38,.52));box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 1px rgba(255,90,31,.12)}
+.history-tournament-pill strong{max-width:100%;font:800 12px/1.3 Inter;overflow-wrap:anywhere}
+.history-tournament-pill span{font:700 8px Inter;letter-spacing:.08em;color:rgba(221,229,236,.56)}
+.history-tournament-pill svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:rgba(221,229,236,.56)}
+.history-selected-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 2px 12px}
+.history-selected-title h2{margin:5px 0 0;font:800 18px/1.2 Orbitron;color:#F3F6F8;overflow-wrap:anywhere}
+.history-selected-title>strong{flex:0 0 auto;color:rgba(221,229,236,.62);font:700 9px Inter;white-space:nowrap}
+@media(max-width:380px){.history-tournament-grid{grid-template-columns:1fr}.history-tournament-pill{min-height:64px}}
+/* Home metric cubes: keep only the label and make the metric the visual focus. */
+.mobile-overview-stats>article{min-height:104px!important;justify-content:space-between!important;padding:15px 13px!important}
+.mobile-overview-stats>article strong{font-size:clamp(25px,7vw,34px)!important;line-height:1!important}
+.mobile-overview-stats>article span{display:none!important}
+/* White active-player count on the roster intro. */
+.mobile-roster-count strong{color:#F3F6F8!important}
+/* Clips title area should not carry a separate dark tile behind its heading. */
+.mobile-content-hero{background:transparent!important;background-image:none!important;box-shadow:none!important;border-bottom:0!important}
+.mobile-content-hero:before,.mobile-content-hero:after,.mobile-content-hero>div{background:transparent!important;box-shadow:none!important}
+/* Slightly darken only the refresh and notification controls for contrast. */
+.topbar-actions .icon-button:not(.background-picker-trigger){background:rgba(8,11,13,.24)!important;border-color:rgba(221,229,236,.19)!important}
+/* Recent match rows sit directly on the results glass; no individual dark tile. */
+.mobile-overview-results .mobile-overview-match{background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important}
+.mobile-overview-results .overview-match-info strong{font-size:13px!important;letter-spacing:.01em}
+.mobile-overview-results .overview-match-info span{display:none!important}
+
+
+/* Final targeted corrections from tester feedback — keep the existing layout intact. */
+
+/* Recent matches: preserve the outer glass panel, remove the dark inset slab entirely. */
+.mobile-overview-results .mobile-overview-match,
+.mobile-overview-results .mobile-overview-match::before,
+.mobile-overview-results .mobile-overview-match::after,
+.mobile-overview-results .mobile-overview-match > * ,
+.mobile-overview-results .mobile-overview-match > *::before,
+.mobile-overview-results .mobile-overview-match > *::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.mobile-overview-results .mobile-overview-match {
+  border: 0 !important;
+  border-bottom: 1px solid rgba(221,229,236,.10) !important;
+}
+
+/* Notification state and readable, consistently rounded glass pills. */
+.notification-page-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.notification-page-head .page-heading {
+  flex:1;
+  min-width:0;
+  border:0;
+  padding-bottom:12px;
+}
+.mark-all-read {
+  flex:0 0 auto;
+  padding:9px 12px;
+  border-radius:999px;
+  color:#F3F6F8;
+  background:rgba(221,229,236,.10);
+  border:1px solid rgba(221,229,236,.2);
+  font:800 8px Inter;
+  letter-spacing:.08em;
+}
+.mark-all-read:active {
+  background:rgba(255,90,31,.2);
+  border-color:rgba(255,90,31,.45);
+}
+.notification-list {
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+.notification-list .notification {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+  padding:14px;
+  border:1px solid rgba(221,229,236,.19) !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,rgba(221,229,236,.13),rgba(30,34,38,.46)) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 26px rgba(0,0,0,.16) !important;
+}
+.notification-list .notification-icon {
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  background:rgba(8,11,13,.25) !important;
+}
+.notification-list .notification > div:last-child { min-width:0; flex:1; }
+.notification-list .notification strong { display:block; color:#F3F6F8; font-size:11px; line-height:1.4; }
+.notification-list .notification p { color:rgba(221,229,236,.72); font-size:10px; line-height:1.55; margin:5px 0; }
+.notification-list .notification time { color:rgba(221,229,236,.48); font-size:8px; }
+
+/* Remove the small category/kicker labels and blur panels from page title areas. */
+.mobile-players-intro h1 em { color:#F3F6F8 !important; }
+.mobile-content-hero,
+.mobile-content-hero > div,
+.mobile-content-hero::before,
+.mobile-content-hero::after {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+.mobile-content-hero { border-bottom:0 !important; }
+.mobile-content-hero > div { padding:0 !important; border:0 !important; }
+.mobile-content-hero > div > span,
+.mobile-content-hero > div > p { display:none !important; }
+
+
+/* Final component-level corrections: don't let shared card material leak into nested rows or page headings. */
+.mobile-overview-results .mobile-overview-match,
+.mobile-overview-results .mobile-overview-match-list,
+.mobile-overview-results .overview-match-no,
+.mobile-overview-results .overview-match-info,
+.mobile-overview-results .overview-match-stat {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.mobile-overview-results .mobile-overview-match:before,
+.mobile-overview-results .mobile-overview-match:after,
+.mobile-overview-results .mobile-overview-match > *:before,
+.mobile-overview-results .mobile-overview-match > *:after {
+  content:none!important;
+  display:none!important;
+}
+.mobile-content-hero,
+.mobile-content-hero > div {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.mobile-content-hero h1 { background:transparent!important; text-shadow:none!important; }
+.mobile-players-intro h1 em { color:#F3F6F8!important; }
+
+/* Notification pills: explicit read/unread state, with one stable rounded card style. */
+.notification-list .notification {
+  position:relative;
+  align-items:center;
+  min-height:76px;
+  padding:14px 42px 14px 14px!important;
+  border-radius:20px!important;
+  overflow:hidden;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,opacity .18s ease;
+}
+.notification-list .notification.is-unread {
+  border-color:rgba(255,90,31,.42)!important;
+  background:linear-gradient(145deg,rgba(221,229,236,.16),rgba(30,34,38,.52))!important;
+}
+.notification-list .notification.is-read {
+  border-color:rgba(221,229,236,.13)!important;
+  background:linear-gradient(145deg,rgba(221,229,236,.075),rgba(30,34,38,.34))!important;
+  opacity:.78;
+}
+.notification-unread-dot {
+  position:absolute;
+  right:16px;
+  top:50%;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#FF5A1F;
+  transform:translateY(-50%);
+  box-shadow:0 0 0 4px rgba(255,90,31,.12);
+}
+.notification-list .notification-icon {
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(221,229,236,.12);
+}
+
+
+/* Tournament history opens as a focused detail screen. */
+.history-detail-heading{margin:10px 0 14px}
+.history-back-button{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 12px;border:1px solid rgba(221,229,236,.18);
+  border-radius:999px;background:rgba(221,229,236,.08);
+  color:#F3F6F8;font:800 9px Inter;letter-spacing:.08em;
+}
+.history-back-button:active{transform:scale(.97)}
+.history-detail-heading .history-selected-title{margin:14px 2px 8px}
+.history-detail-heading .history-selected-title h2{font-size:clamp(20px,5vw,26px)}
+/* One smooth sliding thumb for Official / Scrims, shared by Home and History. */
+.stats-mode-switch,.mobile-overview-mode{position:relative;isolation:isolate;overflow:hidden}
+.stats-mode-switch .mode-switch-indicator,
+.mobile-overview-mode .mode-switch-indicator{
+  position:absolute;z-index:0;top:4px;bottom:4px;left:4px;
+  width:calc(50% - 4px);border-radius:11px;
+  background:linear-gradient(135deg,#FF6A2A,#FF5A1F);
+  box-shadow:0 5px 16px rgba(255,90,31,.24),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .34s cubic-bezier(.22,1,.36,1),border-radius .25s ease;
+  pointer-events:none;
+}
+.stats-mode-switch.scrim-selected .mode-switch-indicator,
+.mobile-overview-mode.scrim-selected .mode-switch-indicator{transform:translateX(100%)}
+.stats-mode-switch button,.mobile-overview-mode button{position:relative;z-index:1;transition:color .22s ease,transform .22s ease}
+.stats-mode-switch button.active{background:transparent!important;color:#17191B!important;box-shadow:none!important}
+.stats-mode-switch button:not(.active){background:transparent!important;color:rgba(221,229,236,.62)!important}
+.mobile-overview-mode button.active{background:transparent!important;color:#17191B!important;box-shadow:none!important}
+.mobile-overview-mode button:not(.active){background:transparent!important;color:rgba(221,229,236,.72)!important}
+.stats-mode-switch button:active,.mobile-overview-mode button:active{transform:scale(.96)}
+/* Make the four home metrics read as the primary content of each glass tile. */
+.mobile-overview-stats>article strong{
+  font-size:clamp(32px,8.4vw,42px)!important;
+  line-height:.98!important;
+  letter-spacing:-.055em!important;
+  font-weight:800!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .stats-mode-switch .mode-switch-indicator,.mobile-overview-mode .mode-switch-indicator{transition:none}
+}
+
+
+/* History detail: clear glass tournament match bubbles with consistent spacing. */
+.history-back-button{
+  background:rgba(5,7,8,.24)!important;
+  border-color:rgba(221,229,236,.17)!important;
+}
+.history-match-results>.section{
+  margin:12px 0 18px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.history-match-results .section-title{
+  margin:0 2px 10px!important;
+  color:rgba(221,229,236,.72)!important;
+}
+.history-match-results .match-list{
+  display:grid!important;
+  gap:9px!important;
+  border:0!important;
+}
+.history-match-results .match-card{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr) 52px auto!important;
+  align-items:center!important;
+  gap:9px!important;
+  min-width:0!important;
+  min-height:68px!important;
+  padding:11px 12px!important;
+  border:1px solid rgba(221,229,236,.17)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(221,229,236,.13),rgba(30,34,38,.48))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.14)!important;
+}
+.history-match-results .match-number{
+  display:grid!important;
+  place-items:center!important;
+  width:34px!important;
+  height:34px!important;
+  border:1px solid rgba(255,90,31,.25)!important;
+  border-radius:11px!important;
+  background:rgba(255,90,31,.09)!important;
+  color:#FF8A5B!important;
+  font:800 9px Inter!important;
+}
+.history-match-results .match-info{min-width:0!important}
+.history-match-results .match-info strong{
+  display:block!important;
+  overflow:hidden!important;
+  color:#F3F6F8!important;
+  font:750 11px/1.3 Inter!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.history-match-results .match-info span{
+  margin-top:5px!important;
+  color:rgba(221,229,236,.48)!important;
+  font:600 8px Inter!important;
+}
+.history-match-results .match-result{
+  display:block!important;
+  text-align:right!important;
+}
+.history-match-results .match-result strong{
+  color:#F3F6F8!important;
+  font:800 12px Orbitron!important;
+}
+.history-match-results .match-result span{
+  color:rgba(221,229,236,.58)!important;
+  font:700 7px Inter!important;
+  white-space:nowrap!important;
+}
+.history-match-results .match-view{
+  min-height:30px!important;
+  padding:6px 8px!important;
+  border:1px solid rgba(255,90,31,.3)!important;
+  border-radius:999px!important;
+  background:rgba(255,90,31,.11)!important;
+  color:#FF9A72!important;
+  font:800 7px Inter!important;
+  white-space:nowrap!important;
+}
+.history-match-results .match-view:active{
+  background:#FF5A1F!important;
+  color:#17191B!important;
+}
+@media(max-width:520px){
+  .history-match-results .match-card{
+    grid-template-columns:34px minmax(0,1fr) 44px auto!important;
+    gap:7px!important;
+    padding:10px!important;
+  }
+  .history-match-results .match-result{display:block!important}
+  .history-match-results .match-view{padding:6px 7px!important}
+}
